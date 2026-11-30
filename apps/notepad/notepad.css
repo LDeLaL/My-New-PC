@@ -1,0 +1,643 @@
+
+/* =====================================================
+   RETRO DESKTOP - NOTEPAD
+   Windows XP Classic Notepad Design
+   ===================================================== */
+
+
+/* =====================================================
+   1. MAIN APPLICATION
+   ===================================================== */
+
+.notepad-app {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    color: #000000;
+
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 12px;
+
+    user-select: text;
+}
+
+
+/* =====================================================
+   2. MENU BAR
+   ===================================================== */
+
+.notepad-menubar {
+    position: relative;
+
+    height: 25px;
+    min-height: 25px;
+
+    display: flex;
+    align-items: stretch;
+
+    padding: 1px 3px;
+
+    background: #ece9d8;
+
+    border-bottom: 1px solid #bcb8aa;
+
+    z-index: 20;
+
+    user-select: none;
+}
+
+
+/* Individual Menus */
+
+.notepad-menu {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+}
+
+
+/* Menu Buttons */
+
+.notepad-menu-button {
+    height: 22px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 9px;
+
+    border: 1px solid transparent;
+    border-radius: 2px;
+
+    background: transparent;
+
+    color: #000000;
+
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 12px;
+
+    cursor: default;
+}
+
+
+/* Menu Hover */
+
+.notepad-menu-button:hover {
+    background: #dce8f8;
+
+    border-color: #9db9df;
+}
+
+
+/* Menu Active */
+
+.notepad-menu-button.is-active {
+    background: #c8dcf4;
+
+    border-color: #7da3d5;
+}
+
+
+/* =====================================================
+   3. DROPDOWN MENUS
+   ===================================================== */
+
+.notepad-menu-popup {
+    position: absolute;
+
+    top: 23px;
+    left: 0;
+
+    min-width: 220px;
+
+    padding: 2px;
+
+    background: #f4f3ee;
+
+    border: 1px solid #aca899;
+
+    box-shadow:
+        2px 2px 4px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 #ffffff;
+
+    z-index: 100;
+
+    user-select: none;
+}
+
+
+/* Hidden */
+
+.notepad-app .is-hidden {
+    display: none !important;
+}
+
+
+/* Individual Menu Items */
+
+.notepad-menu-item {
+    position: relative;
+
+    width: 100%;
+    height: 25px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 0 8px 0 27px;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+
+    color: #000000;
+
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 12px;
+
+    text-align: left;
+
+    white-space: nowrap;
+
+    cursor: default;
+}
+
+
+/* Hover */
+
+.notepad-menu-item:hover {
+    background: #316ac5;
+
+    border-color: #316ac5;
+
+    color: #ffffff;
+}
+
+
+/* Disabled-Looking Items */
+
+.notepad-menu-item:disabled {
+    color: #888888;
+
+    cursor: default;
+}
+
+
+/* Menu Item Label */
+
+.notepad-menu-label {
+    flex: 1;
+}
+
+
+/* Keyboard Shortcut */
+
+.notepad-menu-shortcut {
+    margin-left: auto;
+
+    padding-left: 15px;
+
+    color: #666666;
+
+    font-size: 11px;
+}
+
+.notepad-menu-item:hover .notepad-menu-shortcut {
+    color: #ffffff;
+}
+
+
+/* Menu Separator */
+
+.notepad-menu-separator {
+    height: 1px;
+
+    margin: 4px 5px 4px 25px;
+
+    background: #c9c6b9;
+
+    border-bottom: 1px solid #ffffff;
+}
+
+
+/* =====================================================
+   4. CHECKABLE MENU ITEMS
+   ===================================================== */
+
+.notepad-menu-item.checkable {
+    padding-left: 5px;
+}
+
+.notepad-menu-check {
+    position: relative;
+
+    width: 17px;
+    height: 17px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+
+/* Checkmark */
+
+.notepad-menu-item.is-checked .notepad-menu-check::after {
+    content: "✓";
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+
+    color: #000000;
+}
+
+.notepad-menu-item.is-checked:hover .notepad-menu-check::after {
+    color: #ffffff;
+}
+
+
+/* =====================================================
+   5. FIND BAR
+   ===================================================== */
+
+.notepad-findbar {
+    min-height: 35px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 4px 7px;
+
+    background: #ece9d8;
+
+    border-bottom: 1px solid #bcb8aa;
+
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 12px;
+
+    user-select: none;
+}
+
+.notepad-findbar label {
+    white-space: nowrap;
+}
+
+
+/* Find Input */
+
+.notepad-find-input {
+    flex: 1;
+
+    min-width: 50px;
+    height: 23px;
+
+    padding: 2px 5px;
+
+    background: #ffffff;
+
+    border: 1px solid #7f9db9;
+    border-radius: 0;
+
+    outline: none;
+
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 12px;
+
+    user-select: text;
+}
+
+.notepad-find-input:focus {
+    border-color: #316ac5;
+}
+
+
+/* Find Buttons */
+
+.notepad-findbar button {
+    min-width: 58px;
+    height: 23px;
+
+    padding: 0 7px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #ffffff 0%,
+            #f0f0ed 45%,
+            #e3e1d8 100%
+        );
+
+    border: 1px solid #9b9b91;
+    border-radius: 2px;
+
+    color: #000000;
+
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 11px;
+
+    cursor: default;
+}
+
+.notepad-findbar button:hover {
+    background:
+        linear-gradient(
+            to bottom,
+            #ffffff,
+            #e1eaf7
+        );
+
+    border-color: #6487bd;
+}
+
+.notepad-findbar button:active {
+    background: #d5e1f2;
+
+    border-color: #5478ad;
+}
+
+
+/* Close Button */
+
+.notepad-findbar button:last-child {
+    min-width: 23px;
+    width: 23px;
+
+    padding: 0;
+
+    font-size: 16px;
+}
+
+
+/* =====================================================
+   6. EDITOR CONTAINER
+   ===================================================== */
+
+.notepad-editor-container {
+    position: relative;
+
+    flex: 1;
+
+    width: 100%;
+    min-height: 0;
+
+    display: flex;
+
+    overflow: hidden;
+
+    background: #ffffff;
+}
+
+
+/* =====================================================
+   7. TEXT EDITOR
+   ===================================================== */
+
+.notepad-textarea {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    flex: 1;
+
+    padding: 4px 3px;
+
+    margin: 0;
+
+    background: #ffffff;
+
+    border: none;
+    border-radius: 0;
+
+    outline: none;
+
+    color: #000000;
+
+    font-family:
+        "Lucida Console",
+        "Courier New",
+        monospace;
+
+    font-size: 13px;
+
+    line-height: 1.35;
+
+    font-weight: normal;
+
+    resize: none;
+
+    white-space: pre-wrap;
+
+    overflow-x: auto;
+    overflow-y: auto;
+
+    tab-size: 4;
+
+    user-select: text;
+
+    caret-color: #000000;
+}
+
+
+/* Text Selection */
+
+.notepad-textarea::selection {
+    background: #316ac5;
+
+    color: #ffffff;
+}
+
+
+/* Placeholder */
+
+.notepad-textarea::placeholder {
+    color: transparent;
+}
+
+
+/* =====================================================
+   8. WORD WRAP OFF
+   ===================================================== */
+
+.notepad-app.word-wrap-off .notepad-textarea {
+    white-space: pre;
+
+    overflow-x: auto;
+
+    overflow-wrap: normal;
+}
+
+
+/* =====================================================
+   9. STATUS BAR
+   ===================================================== */
+
+.notepad-statusbar {
+    min-height: 22px;
+    height: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 5px;
+
+    background: #ece9d8;
+
+    border-top: 1px solid #ffffff;
+
+    box-shadow:
+        inset 0 1px 0 #c4c1b5;
+
+    color: #333333;
+
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 11px;
+
+    user-select: none;
+}
+
+
+/* Status Left */
+
+.notepad-status-left {
+    overflow: hidden;
+
+    white-space: nowrap;
+}
+
+
+/* Status Right */
+
+.notepad-status-right {
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 0;
+}
+
+
+/* Line and Column */
+
+.notepad-line-status,
+.notepad-column-status {
+    height: 17px;
+
+    display: flex;
+    align-items: center;
+
+    min-width: 48px;
+
+    padding: 0 7px;
+
+    border-left: 1px solid #c1beb2;
+
+    box-shadow:
+        inset 1px 0 0 #ffffff;
+
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   10. TEXTAREA SCROLLBAR
+   ===================================================== */
+
+.notepad-textarea::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+}
+
+.notepad-textarea::-webkit-scrollbar-track {
+    background: #eeeeee;
+
+    border-left: 1px solid #c3c0b5;
+}
+
+.notepad-textarea::-webkit-scrollbar-thumb {
+    background:
+        linear-gradient(
+            to right,
+            #f8f8f8,
+            #d6d6d6
+        );
+
+    border: 1px solid #999999;
+    border-radius: 0;
+}
+
+.notepad-textarea::-webkit-scrollbar-thumb:hover {
+    background:
+        linear-gradient(
+            to right,
+            #ffffff,
+            #c9d9ed
+        );
+}
+
+.notepad-textarea::-webkit-scrollbar-corner {
+    background: #ece9d8;
+}
+
+
+/* =====================================================
+   11. FOCUS AND INTERACTION
+   ===================================================== */
+
+.notepad-app button:focus-visible {
+    outline: 1px dotted #000000;
+
+    outline-offset: -3px;
+}
+
+
+/* =====================================================
+   12. RESPONSIVE DESIGN
+   ===================================================== */
+
+@media (max-width: 450px) {
+
+    .notepad-menu-button {
+        padding: 0 5px;
+
+        font-size: 11px;
+    }
+
+    .notepad-menu-popup {
+        min-width: 185px;
+    }
+
+    .notepad-findbar {
+        gap: 3px;
+
+        padding: 4px;
+    }
+
+    .notepad-findbar button {
+        min-width: 45px;
+
+        padding: 0 4px;
+    }
+
+    .notepad-status-left {
+        display: none;
+    }
+
+}
