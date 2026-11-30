@@ -1,0 +1,545 @@
+
+/* =====================================================
+   RETRO DESKTOP - MINESWEEPER
+   Windows XP Classic Minesweeper
+   ===================================================== */
+
+
+/* =====================================================
+   1. MAIN APPLICATION
+   ===================================================== */
+
+.minesweeper-app {
+    --mine-cell-size: 25px;
+
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    overflow: auto;
+
+    background: #ece9d8;
+
+    color: #000000;
+
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 11px;
+
+    user-select: none;
+}
+
+.minesweeper-app button {
+    font-family: Tahoma, Arial, sans-serif;
+    cursor: default;
+}
+
+.minesweeper-app .is-hidden {
+    display: none !important;
+}
+
+
+/* =====================================================
+   2. MENU BAR
+   ===================================================== */
+
+.minesweeper-menubar {
+    position: relative;
+
+    width: 100%;
+    height: 26px;
+    min-height: 26px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 1px 3px;
+
+    background: #ece9d8;
+
+    border-bottom: 1px solid #c5c2b7;
+
+    z-index: 20;
+}
+
+.minesweeper-menu {
+    position: relative;
+    height: 100%;
+}
+
+.minesweeper-menu-button {
+    height: 23px;
+
+    padding: 0 10px;
+
+    border: 1px solid transparent;
+
+    background: transparent;
+
+    color: #000000;
+
+    font-size: 12px;
+}
+
+.minesweeper-menu-button:hover,
+.minesweeper-menu-button.is-active {
+    background: #dce8f8;
+
+    border-color: #9db9df;
+}
+
+
+/* =====================================================
+   3. MENU POPUPS
+   ===================================================== */
+
+.minesweeper-menu-popup {
+    position: absolute;
+
+    top: 24px;
+    left: 0;
+
+    min-width: 190px;
+
+    padding: 2px;
+
+    background: #f4f3ee;
+
+    border: 1px solid #aca899;
+
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.25);
+
+    z-index: 100;
+}
+
+.minesweeper-menu-item {
+    width: 100%;
+    height: 25px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 9px 0 25px;
+
+    border: 1px solid transparent;
+
+    background: transparent;
+
+    color: #000000;
+
+    text-align: left;
+
+    font-size: 12px;
+}
+
+.minesweeper-menu-item:hover {
+    background: #316ac5;
+
+    border-color: #316ac5;
+
+    color: #ffffff;
+}
+
+.minesweeper-menu-item.selected::before {
+    content: "✓";
+
+    position: absolute;
+
+    left: 8px;
+
+    font-weight: bold;
+}
+
+.minesweeper-menu-separator {
+    height: 1px;
+
+    margin: 4px 5px;
+
+    background: #c9c6b9;
+
+    border-bottom: 1px solid white;
+}
+
+
+/* =====================================================
+   4. GAME HEADER
+   ===================================================== */
+
+.minesweeper-header {
+    width: calc(100% - 16px);
+    height: 54px;
+    min-height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 5px 8px;
+
+    margin: 8px 8px 7px;
+
+    background: #c0c0c0;
+
+    border-top: 3px solid #808080;
+    border-left: 3px solid #808080;
+
+    border-right: 3px solid #ffffff;
+    border-bottom: 3px solid #ffffff;
+
+    box-shadow:
+        inset 1px 1px 0 #404040,
+        inset -1px -1px 0 #dfdfdf;
+}
+
+
+/* =====================================================
+   5. DIGITAL COUNTERS
+   ===================================================== */
+
+.minesweeper-counter {
+    width: 64px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #000000;
+
+    border: 1px solid #777777;
+
+    box-shadow:
+        inset 1px 1px 2px rgba(0,0,0,0.9);
+}
+
+.minesweeper-counter-digits {
+    color: #ff0000;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 29px;
+    font-weight: bold;
+
+    line-height: 1;
+
+    letter-spacing: -1px;
+
+    text-shadow:
+        0 0 2px rgba(255,0,0,0.5);
+}
+
+
+/* =====================================================
+   6. SMILE BUTTON
+   ===================================================== */
+
+.minesweeper-face {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #d6d6d6
+        );
+
+    border-top: 3px solid #ffffff;
+    border-left: 3px solid #ffffff;
+
+    border-right: 3px solid #777777;
+    border-bottom: 3px solid #777777;
+
+    box-shadow:
+        inset 1px 1px 0 #dfdfdf;
+
+    color: #000000;
+
+    font-family: Arial, sans-serif;
+    font-size: 25px;
+
+    font-weight: bold;
+}
+
+.minesweeper-face:active {
+    border-top: 3px solid #777777;
+    border-left: 3px solid #777777;
+
+    border-right: 3px solid #ffffff;
+    border-bottom: 3px solid #ffffff;
+
+    padding-top: 2px;
+    padding-left: 2px;
+}
+
+
+/* =====================================================
+   7. BOARD AREA
+   ===================================================== */
+
+.minesweeper-board-area {
+    flex: 1;
+
+    min-height: 0;
+    max-width: 100%;
+
+    overflow: auto;
+
+    padding: 0 8px 8px;
+}
+
+
+/* =====================================================
+   8. GAME BOARD
+   ===================================================== */
+
+.minesweeper-board {
+    width: max-content;
+
+    display: grid;
+
+    padding: 5px;
+
+    background: #c0c0c0;
+
+    border-top: 3px solid #808080;
+    border-left: 3px solid #808080;
+
+    border-right: 3px solid #ffffff;
+    border-bottom: 3px solid #ffffff;
+
+    box-shadow:
+        inset 1px 1px 0 #404040,
+        inset -1px -1px 0 #dfdfdf;
+}
+
+
+/* =====================================================
+   9. CELL BUTTONS
+   ===================================================== */
+
+.minesweeper-cell {
+    width: var(--mine-cell-size);
+    height: var(--mine-cell-size);
+
+    min-width: var(--mine-cell-size);
+    min-height: var(--mine-cell-size);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    background: #c0c0c0;
+
+    border-top: 3px solid #ffffff;
+    border-left: 3px solid #ffffff;
+
+    border-right: 3px solid #777777;
+    border-bottom: 3px solid #777777;
+
+    color: #000000;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    line-height: 1;
+
+    position: relative;
+
+    touch-action: manipulation;
+}
+
+
+/* =====================================================
+   10. REVEALED CELLS
+   ===================================================== */
+
+.minesweeper-cell.revealed {
+    background: #c0c0c0;
+
+    border: 1px solid #808080;
+
+    box-shadow: none;
+
+    cursor: default;
+}
+
+
+/* =====================================================
+   11. NUMBER COLORS
+   ===================================================== */
+
+.minesweeper-cell[data-number="1"] {
+    color: #0000ff;
+}
+
+.minesweeper-cell[data-number="2"] {
+    color: #008000;
+}
+
+.minesweeper-cell[data-number="3"] {
+    color: #ff0000;
+}
+
+.minesweeper-cell[data-number="4"] {
+    color: #000080;
+}
+
+.minesweeper-cell[data-number="5"] {
+    color: #800000;
+}
+
+.minesweeper-cell[data-number="6"] {
+    color: #008080;
+}
+
+.minesweeper-cell[data-number="7"] {
+    color: #000000;
+}
+
+.minesweeper-cell[data-number="8"] {
+    color: #808080;
+}
+
+
+/* =====================================================
+   12. FLAGS
+   ===================================================== */
+
+.minesweeper-cell.flagged {
+    color: #ff0000;
+
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.minesweeper-cell.flagged.revealed {
+    background: #c0c0c0;
+}
+
+
+/* =====================================================
+   13. MINES
+   ===================================================== */
+
+.minesweeper-cell.mine {
+    background: #c0c0c0;
+
+    color: #000000;
+
+    font-size: 17px;
+}
+
+.minesweeper-cell.exploded {
+    background: #ff0000;
+
+    color: #000000;
+}
+
+
+/* Wrong Flag */
+
+.minesweeper-cell.wrong-flag {
+    color: #ff0000;
+
+    font-size: 17px;
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   14. FOOTER
+   ===================================================== */
+
+.minesweeper-footer {
+    width: 100%;
+    min-height: 23px;
+    height: 23px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 8px;
+
+    background: #ece9d8;
+
+    border-top: 1px solid #ffffff;
+
+    color: #333333;
+
+    font-size: 11px;
+}
+
+.minesweeper-difficulty {
+    color: #555555;
+
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   15. SCROLLBARS
+   ===================================================== */
+
+.minesweeper-board-area::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+}
+
+.minesweeper-board-area::-webkit-scrollbar-track {
+    background: #ece9d8;
+}
+
+.minesweeper-board-area::-webkit-scrollbar-thumb {
+    background:
+        linear-gradient(
+            to right,
+            #f5f5f5,
+            #cccccc
+        );
+
+    border: 1px solid #888888;
+}
+
+.minesweeper-board-area::-webkit-scrollbar-corner {
+    background: #ece9d8;
+}
+
+
+/* =====================================================
+   16. RESPONSIVE DESIGN
+   ===================================================== */
+
+@media (max-width: 450px) {
+
+    .minesweeper-app {
+        --mine-cell-size: 22px;
+    }
+
+    .minesweeper-header {
+        margin: 5px;
+        width: calc(100% - 10px);
+    }
+
+    .minesweeper-counter {
+        width: 57px;
+    }
+
+    .minesweeper-counter-digits {
+        font-size: 25px;
+    }
+
+}
