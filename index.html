@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Retro Desktop</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Main JavaScript -->
+    <script src="script.js" type="module"></script>
+</head>
+
+<body>
+
+    <!-- ================================== -->
+    <!-- DESKTOP -->
+    <!-- ================================== -->
+
+    <main id="desktop">
+
+        <!-- Desktop Background -->
+        <div id="desktop-background"></div>
+
+        <!-- Desktop Icons -->
+        <section id="desktop-icons">
+
+            <button class="desktop-icon" data-app="my-computer">
+                <span class="icon-image">💻</span>
+                <span class="icon-name">My Computer</span>
+            </button>
+
+            <button class="desktop-icon" data-app="notepad">
+                <span class="icon-image">📝</span>
+                <span class="icon-name">Notepad</span>
+            </button>
+
+            <button class="desktop-icon" data-app="paint">
+                <span class="icon-image">🎨</span>
+                <span class="icon-name">Paint</span>
+            </button>
+
+            <button class="desktop-icon" data-app="minesweeper">
+                <span class="icon-image">💣</span>
+                <span class="icon-name">Minesweeper</span>
+            </button>
+
+            <button class="desktop-icon" data-app="media-player">
+                <span class="icon-image">🎵</span>
+                <span class="icon-name">Media Player</span>
+            </button>
+
+            <button class="desktop-icon" data-app="cmd">
+                <span class="icon-image">⌨️</span>
+                <span class="icon-name">Command Prompt</span>
+            </button>
+
+        </section>
+
+
+        <!-- ================================== -->
+        <!-- APPLICATION WINDOWS -->
+        <!-- ================================== -->
+
+        <section id="window-container">
+
+            <!-- Applications will be dynamically created here -->
+
+        </section>
+
+
+        <!-- ================================== -->
+        <!-- START MENU -->
+        <!-- ================================== -->
+
+        <div id="start-menu" class="hidden">
+
+            <div class="start-menu-header">
+                <div class="start-user-icon">👤</div>
+                <span class="start-user-name">User</span>
+            </div>
+
+            <div class="start-menu-content">
+
+                <!-- Left Side -->
+                <div class="start-menu-left">
+
+                    <button class="start-menu-app" data-app="my-computer">
+                        💻 My Computer
+                    </button>
+
+                    <button class="start-menu-app" data-app="notepad">
+                        📝 Notepad
+                    </button>
+
+                    <button class="start-menu-app" data-app="paint">
+                        🎨 Paint
+                    </button>
+
+                    <button class="start-menu-app" data-app="minesweeper">
+                        💣 Minesweeper
+                    </button>
+
+                    <button class="start-menu-app" data-app="media-player">
+                        🎵 Media Player
+                    </button>
+
+                    <button class="start-menu-app" data-app="cmd">
+                        ⌨️ Command Prompt
+                    </button>
+
+                </div>
+
+                <!-- Right Side -->
+                <div class="start-menu-right">
+
+                    <div class="start-menu-item">
+                        📁 My Documents
+                    </div>
+
+                    <div class="start-menu-item">
+                        🖼️ My Pictures
+                    </div>
+
+                    <div class="start-menu-item">
+                        🎵 My Music
+                    </div>
+
+                    <div class="start-menu-divider"></div>
+
+                    <div class="start-menu-item">
+                        ⚙️ Control Panel
+                    </div>
+
+                    <div class="start-menu-item">
+                        ❓ Help and Support
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="start-menu-footer">
+
+                <button id="log-off-button">
+                    Log Off
+                </button>
+
+                <button id="shutdown-button">
+                    Turn Off Computer
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================== -->
+        <!-- TASKBAR -->
+        <!-- ================================== -->
+
+        <footer id="taskbar">
+
+            <!-- Start Button -->
+            <button id="start-button">
+
+                <span class="start-button-icon">⊞</span>
+                <span class="start-button-text">start</span>
+
+            </button>
+
+
+            <!-- Running Applications -->
+            <div id="taskbar-apps">
+
+                <!-- Running app buttons will be created here -->
+
+            </div>
+
+
+            <!-- System Tray -->
+            <div id="system-tray">
+
+                <div id="tray-icons">
+                    <span title="Volume">🔊</span>
+                    <span title="Network">🌐</span>
+                </div>
+
+                <div id="system-clock">
+                    <span id="clock-time">12:00 PM</span>
+                </div>
+
+            </div>
+
+        </footer>
+
+
+        <!-- ================================== -->
+        <!-- SYSTEM OVERLAYS -->
+        <!-- ================================== -->
+
+        <div id="system-overlay">
+
+            <!-- Shutdown / Restart / Other system screens -->
+
+        </div>
+
+
+        <!-- Desktop Context Menu -->
+        <div id="desktop-context-menu" class="hidden">
+
+            <button data-action="refresh">Refresh</button>
+            <button data-action="new-folder">New Folder</button>
+            <button data-action="properties">Properties</button>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
