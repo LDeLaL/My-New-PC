@@ -1,0 +1,1201 @@
+
+/* =====================================================
+   RETRO DESKTOP - MEDIA PLAYER
+   Windows Media Player 9 Inspired Skin
+   ===================================================== */
+
+
+/* =====================================================
+   1. MAIN APPLICATION
+   ===================================================== */
+
+.media-player-app {
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: #d4dce8;
+
+    color: #111111;
+
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 11px;
+
+    user-select: none;
+}
+
+.media-player-app * {
+    box-sizing: border-box;
+}
+
+.media-player-app .is-hidden {
+    display: none !important;
+}
+
+.media-player-app button {
+    font-family: Tahoma, Arial, sans-serif;
+    cursor: default;
+}
+
+
+/* =====================================================
+   2. TOP HEADER
+   ===================================================== */
+
+.media-player-header {
+    height: 36px;
+    min-height: 36px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 10px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #3b82d4 0%,
+            #1859a8 45%,
+            #10417f 100%
+        );
+
+    border-bottom: 1px solid #092e62;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.45);
+}
+
+
+/* Brand */
+
+.media-player-brand {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    color: #ffffff;
+
+    text-shadow:
+        1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.media-player-brand-icon {
+    width: 23px;
+    height: 23px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #a6d9ff,
+            #1265be
+        );
+
+    border: 1px solid #b9e3ff;
+
+    color: white;
+
+    font-size: 12px;
+
+    box-shadow:
+        0 1px 3px rgba(0,0,0,0.4);
+}
+
+.media-player-brand-text {
+    font-size: 13px;
+    font-weight: bold;
+
+    letter-spacing: 0.1px;
+}
+
+.media-player-version {
+    margin-left: 3px;
+
+    color: #c5e2ff;
+
+    font-size: 10px;
+}
+
+
+/* =====================================================
+   3. MENU BAR
+   ===================================================== */
+
+.media-player-menubar {
+    height: 25px;
+    min-height: 25px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 1px 5px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #f8f8f8,
+            #dcdfe4
+        );
+
+    border-bottom: 1px solid #aeb8c7;
+
+    z-index: 20;
+}
+
+.media-menu {
+    position: relative;
+    height: 100%;
+}
+
+.media-menu-button {
+    height: 22px;
+
+    padding: 0 10px;
+
+    border: 1px solid transparent;
+
+    background: transparent;
+
+    color: #111111;
+
+    font-size: 11px;
+}
+
+.media-menu-button:hover,
+.media-menu-button.active {
+    background: #d9e8fa;
+
+    border-color: #85a9d3;
+}
+
+
+/* =====================================================
+   4. DROPDOWN MENUS
+   ===================================================== */
+
+.media-menu-popup {
+    position: absolute;
+
+    top: 23px;
+    left: 0;
+
+    min-width: 190px;
+
+    padding: 2px;
+
+    background: #f5f5f2;
+
+    border: 1px solid #92999f;
+
+    box-shadow:
+        2px 2px 5px rgba(0,0,0,0.25);
+
+    z-index: 100;
+}
+
+.media-menu-item {
+    width: 100%;
+    height: 25px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 9px 0 25px;
+
+    border: 1px solid transparent;
+
+    background: transparent;
+
+    color: #111111;
+
+    font-size: 11px;
+
+    text-align: left;
+}
+
+.media-menu-item:hover {
+    background: #316ac5;
+
+    border-color: #316ac5;
+
+    color: #ffffff;
+}
+
+.media-menu-separator {
+    height: 1px;
+
+    margin: 4px 5px;
+
+    background: #bcbcbc;
+
+    border-bottom: 1px solid #ffffff;
+}
+
+
+/* =====================================================
+   5. NOW PLAYING DISPLAY
+   ===================================================== */
+
+.media-player-display {
+    position: relative;
+
+    height: 137px;
+    min-height: 137px;
+
+    display: flex;
+
+    overflow: hidden;
+
+    padding: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #142c51 0%,
+            #10213e 45%,
+            #07152d 100%
+        );
+
+    border-top: 1px solid #ffffff;
+    border-bottom: 2px solid #496b96;
+
+    box-shadow:
+        inset 0 0 25px rgba(0,0,0,0.55);
+}
+
+
+/* =====================================================
+   6. DISPLAY LEFT SIDE
+   ===================================================== */
+
+.media-display-left {
+    flex: 1;
+
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+}
+
+
+/* =====================================================
+   7. ALBUM ART
+   ===================================================== */
+
+.media-album-art {
+    position: relative;
+
+    width: 88px;
+    height: 88px;
+
+    min-width: 88px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 40% 35%,
+            #82c2fa 0%,
+            #276fba 36%,
+            #103a70 75%,
+            #071a37 100%
+        );
+
+    border: 1px solid #5487b9;
+
+    box-shadow:
+        0 0 10px rgba(45,151,255,0.3),
+        inset 0 0 15px rgba(0,0,0,0.3);
+}
+
+.media-album-art::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 5px;
+
+    border: 1px solid rgba(255,255,255,0.25);
+}
+
+.media-album-icon {
+    color: #ffffff;
+
+    font-family: Georgia, serif;
+
+    font-size: 48px;
+
+    text-shadow:
+        0 0 10px rgba(255,255,255,0.7),
+        2px 3px 4px rgba(0,0,0,0.55);
+}
+
+.media-album-caption {
+    position: absolute;
+
+    bottom: 7px;
+
+    color: #c8e6ff;
+
+    font-size: 8px;
+
+    letter-spacing: 1px;
+
+    text-shadow: 1px 1px 2px black;
+}
+
+
+/* =====================================================
+   8. TRACK INFORMATION
+   ===================================================== */
+
+.media-track-info {
+    flex: 1;
+
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+
+    overflow: hidden;
+}
+
+.media-track-title {
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+
+    text-shadow:
+        0 1px 3px rgba(0,0,0,0.7);
+}
+
+.media-track-artist {
+    color: #a9d5ff;
+
+    font-size: 11px;
+}
+
+.media-track-album {
+    color: #7ea9d5;
+
+    font-size: 10px;
+}
+
+
+/* =====================================================
+   9. VISUALIZER
+   ===================================================== */
+
+.media-visualizer {
+    width: 115px;
+    min-width: 65px;
+    height: 90px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 3px;
+
+    padding: 5px;
+
+    background: rgba(0,0,0,0.2);
+
+    border: 1px solid rgba(109,164,220,0.23);
+
+    box-shadow:
+        inset 0 0 12px rgba(0,0,0,0.3);
+}
+
+.media-visualizer-bar {
+    width: 3px;
+    height: 5px;
+
+    border-radius: 2px;
+
+    background:
+        linear-gradient(
+            to top,
+            #1476c9,
+            #53bcff,
+            #d0f3ff
+        );
+
+    box-shadow:
+        0 0 4px rgba(49,168,255,0.6);
+}
+
+
+/* Visualizer Animation */
+
+.media-visualizer.playing .media-visualizer-bar {
+    animation: media-visualizer-animation
+        calc(0.5s + var(--bar-index) * 0.035s)
+        ease-in-out
+        infinite alternate;
+}
+
+@keyframes media-visualizer-animation {
+
+    0% {
+        height: 7px;
+        opacity: 0.65;
+    }
+
+    35% {
+        height: 22px;
+        opacity: 1;
+    }
+
+    65% {
+        height: 45px;
+        opacity: 0.8;
+    }
+
+    100% {
+        height: 14px;
+        opacity: 1;
+    }
+
+}
+
+
+/* =====================================================
+   10. PROGRESS PANEL
+   ===================================================== */
+
+.media-progress-panel {
+    height: 37px;
+    min-height: 37px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 4px 11px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #e9edf2,
+            #cbd4e0
+        );
+
+    border-bottom: 1px solid #9cabbc;
+}
+
+.media-time-current,
+.media-time-duration {
+    min-width: 34px;
+
+    color: #253b56;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 11px;
+
+    text-align: center;
+}
+
+
+/* =====================================================
+   11. PROGRESS RANGE
+   ===================================================== */
+
+.media-progress-range {
+    flex: 1;
+
+    min-width: 0;
+
+    height: 7px;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    border-radius: 5px;
+
+    background:
+        linear-gradient(
+            to right,
+            #448ccc,
+            #a8b9cc
+        );
+
+    border: 1px solid #8299b0;
+
+    cursor: pointer;
+}
+
+.media-progress-range::-webkit-slider-thumb {
+    width: 12px;
+    height: 17px;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background:
+        linear-gradient(
+            to right,
+            #ffffff,
+            #b9d8f4
+        );
+
+    border: 1px solid #638db8;
+
+    border-radius: 2px;
+
+    box-shadow:
+        0 1px 2px rgba(0,0,0,0.3);
+}
+
+.media-progress-range::-moz-range-thumb {
+    width: 12px;
+    height: 17px;
+
+    background: #dceafa;
+
+    border: 1px solid #638db8;
+
+    border-radius: 2px;
+}
+
+
+/* =====================================================
+   12. PLAYBACK CONTROLS
+   ===================================================== */
+
+.media-controls {
+    height: 49px;
+    min-height: 49px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 4px 8px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #edf1f5,
+            #cbd6e2
+        );
+
+    border-top: 1px solid #ffffff;
+    border-bottom: 1px solid #99a9ba;
+}
+
+
+/* =====================================================
+   13. CONTROL BUTTONS
+   ===================================================== */
+
+.media-control-button {
+    width: 31px;
+    height: 29px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    color: #153d68;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #ffffff 0%,
+            #e8f0f8 48%,
+            #bdcde0 100%
+        );
+
+    border: 1px solid #7295ba;
+
+    border-radius: 4px;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.9),
+        0 1px 2px rgba(0,0,0,0.2);
+
+    transition: filter 0.1s;
+}
+
+.media-control-button:hover {
+    filter: brightness(1.12);
+
+    border-color: #387fbd;
+}
+
+.media-control-button:active {
+    background: #b4cce5;
+
+    box-shadow:
+        inset 1px 1px 3px rgba(0,0,0,0.25);
+}
+
+
+/* Main Play Button */
+
+.media-control-button.main-play-button {
+    width: 42px;
+    height: 35px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #7cc6fb,
+            #2487d3 50%,
+            #07549f
+        );
+
+    border: 1px solid #15518b;
+
+    border-radius: 5px;
+
+    font-size: 17px;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.5),
+        0 2px 3px rgba(0,0,0,0.25);
+}
+
+
+/* Shuffle and Repeat */
+
+.media-control-button.mode-control-button {
+    margin-left: 4px;
+
+    font-size: 14px;
+}
+
+.media-control-button.active {
+    background:
+        linear-gradient(
+            to bottom,
+            #a4d5ff,
+            #6aa9e3
+        );
+
+    border-color: #27669f;
+
+    box-shadow:
+        inset 0 1px 3px rgba(0,0,0,0.3);
+}
+
+
+/* =====================================================
+   14. VOLUME CONTROL
+   ===================================================== */
+
+.media-volume-panel {
+    height: 32px;
+    min-height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 3px 10px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #dce5ef,
+            #c4d0de
+        );
+
+    border-bottom: 1px solid #a2afbd;
+}
+
+.media-control-button.volume-button {
+    width: 25px;
+    height: 23px;
+
+    font-size: 14px;
+}
+
+.media-volume-range {
+    width: 100px;
+    height: 6px;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background: #8da9c5;
+
+    border: 1px solid #6e8ba9;
+
+    border-radius: 4px;
+
+    cursor: pointer;
+}
+
+.media-volume-range::-webkit-slider-thumb {
+    width: 11px;
+    height: 16px;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #ffffff,
+            #9dbbdb
+        );
+
+    border: 1px solid #6489ad;
+
+    border-radius: 2px;
+}
+
+.media-volume-range::-moz-range-thumb {
+    width: 11px;
+    height: 16px;
+
+    background: #c9def2;
+
+    border: 1px solid #6489ad;
+
+    border-radius: 2px;
+}
+
+.media-volume-label {
+    min-width: 34px;
+
+    color: #304964;
+
+    font-size: 10px;
+
+    text-align: right;
+}
+
+
+/* =====================================================
+   15. PLAYLIST SECTION
+   ===================================================== */
+
+.media-playlist-section {
+    flex: 1;
+
+    min-height: 75px;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border-top: 1px solid #ffffff;
+}
+
+
+/* =====================================================
+   16. PLAYLIST HEADER
+   ===================================================== */
+
+.media-playlist-header {
+    height: 29px;
+    min-height: 29px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 3px 8px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #e7eff9,
+            #c7d8e9
+        );
+
+    border-bottom: 1px solid #a4b7ce;
+}
+
+.media-playlist-title {
+    color: #214a76;
+
+    font-weight: bold;
+
+    font-size: 11px;
+}
+
+.media-playlist-count {
+    color: #607b99;
+
+    font-size: 10px;
+}
+
+.media-playlist-actions {
+    display: flex;
+
+    gap: 4px;
+
+    margin-left: auto;
+}
+
+
+/* Playlist Small Buttons */
+
+.media-small-button {
+    width: 21px;
+    height: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #ffffff,
+            #dce6f0
+        );
+
+    border: 1px solid #9baec1;
+
+    border-radius: 2px;
+
+    color: #294b70;
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.media-small-button:hover {
+    border-color: #387eb8;
+
+    background: #e5f1ff;
+}
+
+
+/* =====================================================
+   17. PLAYLIST CONTENT
+   ===================================================== */
+
+.media-playlist {
+    flex: 1;
+
+    min-height: 0;
+
+    overflow-y: auto;
+
+    background: #ffffff;
+}
+
+.media-playlist::-webkit-scrollbar {
+    width: 15px;
+}
+
+.media-playlist::-webkit-scrollbar-track {
+    background: #eceff3;
+}
+
+.media-playlist::-webkit-scrollbar-thumb {
+    background:
+        linear-gradient(
+            to right,
+            #f5f5f5,
+            #c8d2df
+        );
+
+    border: 1px solid #96a7b9;
+}
+
+
+/* =====================================================
+   18. PLAYLIST EMPTY STATE
+   ===================================================== */
+
+.media-playlist-empty {
+    width: 100%;
+    height: 100%;
+    min-height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+
+    color: #8193a8;
+
+    font-size: 11px;
+
+    text-align: center;
+
+    line-height: 1.7;
+
+    white-space: pre-line;
+}
+
+
+/* =====================================================
+   19. TRACK ROW
+   ===================================================== */
+
+.media-track-row {
+    height: 27px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 2px 8px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #edf0f4;
+
+    color: #263d58;
+
+    cursor: default;
+}
+
+.media-track-row:nth-child(even) {
+    background: #f7f9fc;
+}
+
+.media-track-row:hover {
+    background: #eaf3fd;
+}
+
+.media-track-row.selected {
+    background: #cfe4fb;
+
+    outline: 1px solid #8bb5e0;
+
+    outline-offset: -1px;
+}
+
+.media-track-row.current .media-track-name {
+    color: #075bb0;
+
+    font-weight: bold;
+}
+
+
+/* Track Number */
+
+.media-track-number {
+    width: 23px;
+
+    flex-shrink: 0;
+
+    color: #8b9db0;
+
+    font-family: "Courier New", monospace;
+
+    text-align: center;
+}
+
+
+/* Track Icon */
+
+.media-track-icon {
+    width: 19px;
+
+    flex-shrink: 0;
+
+    text-align: center;
+
+    font-size: 13px;
+}
+
+
+/* Track Name */
+
+.media-track-name {
+    flex: 1;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
+
+    font-size: 11px;
+}
+
+
+/* Track Duration */
+
+.media-track-duration {
+    min-width: 38px;
+
+    color: #7e8fa1;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 10px;
+
+    text-align: right;
+}
+
+
+/* =====================================================
+   20. STATUS BAR
+   ===================================================== */
+
+.media-player-statusbar {
+    height: 22px;
+    min-height: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    padding: 0 7px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #e5e8ed,
+            #d2d8e0
+        );
+
+    border-top: 1px solid #ffffff;
+
+    color: #51677f;
+
+    font-size: 10px;
+}
+
+.media-player-status-format {
+    padding-left: 9px;
+
+    border-left: 1px solid #aeb9c6;
+}
+
+
+/* =====================================================
+   21. FILE INPUT / AUDIO
+   ===================================================== */
+
+.media-file-input,
+.media-player-audio {
+    display: none;
+}
+
+
+/* =====================================================
+   22. DRAG & DROP
+   ===================================================== */
+
+.media-playlist.drag-over {
+    outline: 2px dashed #3485d3;
+
+    outline-offset: -5px;
+
+    background: #e6f2ff;
+}
+
+
+/* =====================================================
+   23. SCROLLBAR
+   ===================================================== */
+
+.media-player-app ::selection {
+    background: #347fc0;
+
+    color: #ffffff;
+}
+
+
+/* =====================================================
+   24. RESPONSIVE LAYOUT
+   ===================================================== */
+
+@media (max-width: 480px) {
+
+    .media-player-brand-text {
+        font-size: 12px;
+    }
+
+    .media-player-version {
+        display: none;
+    }
+
+    .media-player-display {
+        height: 120px;
+        min-height: 120px;
+
+        padding: 8px;
+    }
+
+    .media-album-art {
+        width: 70px;
+        height: 70px;
+
+        min-width: 70px;
+    }
+
+    .media-album-icon {
+        font-size: 39px;
+    }
+
+    .media-visualizer {
+        width: 70px;
+
+        gap: 2px;
+    }
+
+    .media-visualizer-bar {
+        width: 2px;
+    }
+
+    .media-controls {
+        gap: 5px;
+    }
+
+}
