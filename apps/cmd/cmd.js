@@ -35,7 +35,7 @@ export function mountApp(container, api) {
        2. COMMAND REFERENCE FILE
        ================================================ */
 
-    const commandHelp = `RETRO DESKTOP
+    let commandHelp = `RETRO DESKTOP
 COMMAND PROMPT HELP
 ==============================================
 
@@ -238,6 +238,25 @@ END OF DOCUMENT
     /* ================================================
        3. HELPERS
        ================================================ */
+
+    function formatDate(timestamp) {
+
+        const date = new Date(timestamp || Date.now());
+
+        if (!Number.isFinite(date.getTime())) {
+            return "";
+        }
+
+        return new Intl.DateTimeFormat(undefined, {
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit"
+        }).format(date);
+
+    }
+
 
     function element(tag, className, text) {
 
@@ -628,6 +647,57 @@ END OF DOCUMENT
 
 
     ensureHelpFile();
+
+
+    async function loadCommandReference() {
+
+        try {
+
+            const response = await fetch(
+                new URL("./commands.txt", import.meta.url),
+                { cache: "no-cache" }
+            );
+
+            if (!response.ok) {
+                throw new Error("HTTP " + response.status);
+            }
+
+            const referenceText = await response.text();
+
+            if (!referenceText.trim()) {
+                throw new Error("The command reference file is empty.");
+            }
+
+            commandHelp = referenceText.replace(/\r\n/g, "\n");
+
+            const documents =
+                getNode("documents") ||
+                findNodeByName("My Documents");
+
+            const helpFile = documents?.children?.find(
+                node => node.name === COMMAND_FILE
+            );
+
+            if (helpFile && helpFile.content !== commandHelp) {
+                helpFile.content = commandHelp;
+                helpFile.modified = Date.now();
+                saveChanges();
+            }
+
+        } catch (error) {
+
+            // The embedded help text remains available if the TXT file cannot be loaded.
+            console.warn(
+                "Could not load CMD command reference file; using built-in help.",
+                error
+            );
+
+        }
+
+    }
+
+
+    loadCommandReference();
 
 
     /* ================================================
@@ -2546,7 +2616,23 @@ END OF DOCUMENT
         historyIndex = commandHistory.length;
 
 
-        executeCommand(command);
+        try {
+
+            executeCommand(command);
+
+        } catch (error) {
+
+            console.error("Command execution error:", error);
+
+            print("ERROR: The command could not be completed.");
+
+            if (error instanceof Error && error.message) {
+                print(error.message);
+            }
+
+            updatePrompt();
+
+        }
 
 
         terminal.scrollTop = terminal.scrollHeight;
