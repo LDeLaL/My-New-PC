@@ -36,108 +36,126 @@ export function mountApp(container, api) {
        ================================================ */
 
     let commandHelpText = `RETRO DESKTOP
-COMMAND PROMPT HELP
+COMMAND PROMPT - QUICK GUIDE
 ==============================================
 
-SYSTEM COMMANDS
-----------------------------------------------
+HOW TO USE
+1. Type a command in the input line after the > prompt.
+2. Press ENTER to run it.
+3. Commands are not case-sensitive.
+4. Type HELP followed by a command for more details.
+
+IMPORTANT
+- This is a virtual command processor for Retro Desktop.
+- Commands affect the virtual file system, not Windows itself.
+- Put quotation marks around folder or file names containing spaces.
+- Example: CD "My Documents"
+- The simulated blue screen appears ONLY when you type BLUESCREEN or BSOD.
+
+==============================================
+BASIC COMMANDS
+==============================================
 
 HELP
-Displays available commands and descriptions.
+Shows the command guide in the terminal.
+Example: HELP
 
-VER
-Displays the system version.
-
-DATE
-Displays the current date.
-
-TIME
-Displays the current time.
-
-CLS
-Clears the terminal screen.
-
-ECHO [TEXT]
-Displays text on the screen.
-
-ECHO ON
-Enables command echo.
-
-ECHO OFF
-Disables command echo.
-
-WHOAMI
-Displays the current username.
-
-HOSTNAME
-Displays the computer name.
-
-SYSTEMINFO
-Displays information about this virtual system.
-
-TITLE [TEXT]
-Changes the CMD window title.
-
-COLOR [COLOR]
-Changes the terminal text color.
-
-Available colors:
-WHITE, GREEN, AMBER, CYAN, PURPLE
-
-==============================================
-
-FILE AND DIRECTORY COMMANDS
-----------------------------------------------
+HELP [COMMAND]
+Shows more detailed help for one command.
+Examples: HELP DIR
+          HELP BLUESCREEN
 
 DIR [PATH]
-Lists files and folders.
+Lists files and folders in the current folder or another path.
+Examples: DIR
+          DIR "C:\My Documents"
 
 CD [PATH]
-Changes the current directory.
+Changes the current folder. Without a path, shows the current folder.
+Examples: CD "My Documents"
+          CD ..
+          CD \
 
-CD ..
-Moves to the parent directory.
+PWD
+Shows the full path of the current folder.
+Example: PWD
 
-CD \\
-Moves to the C drive root.
+CLS
+Clears the terminal display. Does not delete files.
+Example: CLS
 
-MKDIR [NAME]
-Creates a new folder.
+VER
+Shows the Retro Desktop version.
 
-MD [NAME]
-Alias for MKDIR.
+DATE
+Shows today's date.
 
-RMDIR [NAME]
-Removes an empty folder.
+TIME
+Shows the current time.
 
-RD [NAME]
-Alias for RMDIR.
+WHOAMI
+Shows the current virtual username.
 
-TREE [PATH]
-Displays a directory tree.
+HOSTNAME
+Shows the virtual computer name.
 
-TYPE [FILE]
-Displays the contents of a text file.
-
-DEL [FILE]
-Moves an item to the Recycle Bin.
-
-ERASE [FILE]
-Alias for DEL.
-
-REN [OLD] [NEW]
-Renames a file or folder.
-
-COPY [FILE] [DESTINATION]
-Copies a file to a folder.
-
-MOVE [FILE] [DESTINATION]
-Moves an item to another folder.
+SYSTEMINFO
+Shows basic information about the virtual computer.
 
 ==============================================
+CREATE AND MANAGE FOLDERS / FILES
+==============================================
 
-APPLICATION COMMANDS
-----------------------------------------------
+MKDIR [FOLDER]
+Creates a folder in the current folder. MD is an alias.
+Example: MKDIR Projects
+
+RMDIR [FOLDER]
+Removes an empty folder. RD is an alias.
+Example: RMDIR Projects
+
+TREE [PATH]
+Shows a folder tree.
+Examples: TREE
+          TREE "C:\My Documents"
+
+TYPE [FILE]
+Displays the text inside a file.
+Example: TYPE "CMD Commands.txt"
+
+ECHO [TEXT]
+Displays text in the terminal.
+Example: ECHO Hello world
+
+ECHO [TEXT] > [FILE]
+Creates a text file or replaces its text with the supplied text.
+Example: ECHO Hello > note.txt
+
+ECHO ON
+Turns command echo on.
+
+ECHO OFF
+Turns command echo off.
+
+REN [OLD] [NEW]
+Renames a file or folder. RENAME is an alias.
+Example: REN note.txt memo.txt
+
+COPY [FILE] [DESTINATION FOLDER]
+Copies a file to a folder.
+Example: COPY memo.txt "C:\Downloads"
+
+MOVE [ITEM] [DESTINATION FOLDER]
+Moves a file or folder to another folder.
+Example: MOVE memo.txt "C:\My Documents"
+
+DEL [ITEM]
+Moves a file or folder to the virtual Recycle Bin. ERASE is an alias.
+Example: DEL memo.txt
+
+==============================================
+OPEN RETRO DESKTOP APPS
+==============================================
 
 START NOTEPAD
 Opens Notepad.
@@ -158,81 +176,76 @@ START CMD
 Opens another Command Prompt window.
 
 ==============================================
+APPEARANCE AND SPECIAL COMMANDS
+==============================================
 
-SPECIAL COMMANDS
-----------------------------------------------
+COLOR [COLOR]
+Changes terminal text color.
+Available colors: WHITE, GREEN, AMBER, CYAN, PURPLE.
+Example: COLOR PURPLE
+
+TITLE [TEXT]
+Changes the Command Prompt window title.
+Example: TITLE My Terminal
 
 BLUESCREEN
-Displays a simulated Windows XP style
-blue screen inside this application.
+Shows the simulated blue-screen effect.
+This screen does not affect the real computer.
+Example: BLUESCREEN
 
 BSOD
 Alias for BLUESCREEN.
+Example: BSOD
 
 RESTART
-Clears the terminal and displays the startup
-message again.
+Clears the terminal and shows the CMD welcome message again.
+This does not restart the real computer.
 
 EXIT
 Closes Command Prompt.
 
 ==============================================
-
 PATH EXAMPLES
-----------------------------------------------
+==============================================
 
-C:\\
-C:\\My Documents
-C:\\My Pictures
-C:\\My Music
-C:\\Downloads
+C:\
+C:\My Documents
+C:\My Pictures
+C:\My Music
+C:\Downloads
 
-Use quotation marks for paths containing spaces.
-
-Example:
+Use quotes when a path contains spaces:
 CD "My Documents"
 
 ==============================================
-
-EXAMPLES
-----------------------------------------------
-
-DIR
-
-CD "My Documents"
-
-MKDIR Projects
-
-CD Projects
-
-ECHO Hello World
-
-ECHO This is a test > Example.txt
-
-TYPE Example.txt
-
-REN Example.txt Hello.txt
-
-COPY Hello.txt "C:\\Downloads"
-
-TREE
-
+BEGINNER EXAMPLE
 ==============================================
 
-IMPORTANT
-----------------------------------------------
+1. DIR
+   See the folders and files here.
 
-This is a virtual command processor.
+2. MKDIR Projects
+   Create a folder named Projects.
 
-Commands affect only the Retro Desktop
-virtual filesystem.
+3. CD Projects
+   Enter the new folder.
 
-BLUESCREEN only displays a simulated screen.
-It does not affect the real operating system.
+4. ECHO My first note > note.txt
+   Create a text file.
+
+5. DIR
+   Check that note.txt exists.
+
+6. TYPE note.txt
+   Read the file.
+
+7. CD ..
+   Return to the previous folder.
 
 ==============================================
-END OF DOCUMENT
-==============================================`;
+END OF GUIDE
+==============================================
+`;
 
 
     /* ================================================
@@ -1021,6 +1034,7 @@ END OF DOCUMENT
         "div",
         "cmd-bluescreen is-hidden"
     );
+    blueScreen.setAttribute("aria-hidden", "true");
 
     const blueScreenContent = element(
         "div",
@@ -2170,7 +2184,9 @@ END OF DOCUMENT
 
     function showBlueScreen() {
 
+        // This overlay is shown only when BLUESCREEN or BSOD is entered.
         blueScreen.classList.remove("is-hidden");
+        blueScreen.setAttribute("aria-hidden", "false");
 
         blueScreen.tabIndex = 0;
 
@@ -2186,6 +2202,7 @@ END OF DOCUMENT
         if (blueScreen.classList.contains("is-hidden")) return;
 
         blueScreen.classList.add("is-hidden");
+        blueScreen.setAttribute("aria-hidden", "true");
 
         statusLeft.textContent = "READY";
 
@@ -2250,46 +2267,112 @@ END OF DOCUMENT
     }
 
 
-    function commandHelp() {
+    function commandHelp(topic = "") {
+
+        const help = {
+            help: ["HELP [command]", "Shows the command guide. Add a command name for detailed instructions.", "Example: HELP DIR"],
+            dir: ["DIR [path]", "Lists the files and folders in the current folder or the path you provide.", "Examples: DIR", '         DIR "C:\\My Documents"'],
+            cd: ["CD [path]", "Changes the current folder. Without a path, it shows the current folder.", 'Examples: CD "My Documents"', "         CD ..", "         CD C drive root"],
+            pwd: ["PWD", "Shows the full path of the current folder.", "Example: PWD"],
+            cls: ["CLS", "Clears the terminal output. It does not delete files.", "Example: CLS"],
+            echo: ["ECHO text", "Prints text. Use > to save text into a file in the current folder.", "Examples: ECHO Hello world", "         ECHO A note > note.txt", "         ECHO ON", "         ECHO OFF"],
+            mkdir: ["MKDIR foldername", "Creates a new folder inside the current folder. MD is an alias.", "Example: MKDIR Projects"],
+            rmdir: ["RMDIR foldername", "Removes an empty folder. RD is an alias.", "Example: RMDIR Projects"],
+            tree: ["TREE [path]", "Shows folders and files as a tree.", "Examples: TREE", '         TREE "C:\\My Documents"'],
+            type: ["TYPE filename", "Displays the text inside a file.", 'Example: TYPE "CMD Commands.txt"'],
+            del: ["DEL filename", "Moves a file or folder to the virtual Recycle Bin. It does not permanently erase it.", "Example: DEL note.txt"],
+            ren: ["REN oldname newname", "Renames a file or folder in the current virtual file system.", "Example: REN note.txt memo.txt"],
+            copy: ["COPY file destination-folder", "Copies a file into another folder.", 'Example: COPY note.txt "C:\\Downloads"'],
+            move: ["MOVE item destination-folder", "Moves a file or folder into another folder.", 'Example: MOVE note.txt "C:\\My Documents\\Projects"'],
+            start: ["START application", "Opens another Retro Desktop application.", "Examples: START NOTEPAD", "         START PAINT", "         START MINESWEEPER", "         START EXPLORER", "         START MEDIA"],
+            color: ["COLOR colorname", "Changes terminal text color. Available colors: WHITE, GREEN, AMBER, CYAN, PURPLE.", "Example: COLOR PURPLE"],
+            title: ["TITLE windowname", "Changes the Command Prompt window title.", "Example: TITLE My Terminal"],
+            bluescreen: ["BLUESCREEN", "Shows the simulated blue-screen effect. This command is the only way to open it.", "Alias: BSOD", "Example: BLUESCREEN"],
+            bsod: ["BSOD", "Alias for BLUESCREEN. Shows the simulated blue-screen effect.", "Example: BSOD"],
+            restart: ["RESTART", "Clears the terminal and shows the welcome message again. It does not restart your real computer.", "Example: RESTART"],
+            exit: ["EXIT", "Closes the Command Prompt window.", "Example: EXIT"],
+            ver: ["VER", "Shows the Retro Desktop version.", "Example: VER"],
+            date: ["DATE", "Shows today's date.", "Example: DATE"],
+            time: ["TIME", "Shows the current time.", "Example: TIME"],
+            whoami: ["WHOAMI", "Shows the current virtual username.", "Example: WHOAMI"],
+            hostname: ["HOSTNAME", "Shows the virtual computer name.", "Example: HOSTNAME"],
+            systeminfo: ["SYSTEMINFO", "Shows basic information about this virtual computer.", "Example: SYSTEMINFO"]
+        };
+
+        const requestedKey = String(topic || "").trim().toLowerCase();
+        const aliases = {
+            ls: "dir",
+            chdir: "cd",
+            clear: "cls",
+            md: "mkdir",
+            rd: "rmdir",
+            erase: "del",
+            rename: "ren"
+        };
+        const key = aliases[requestedKey] || requestedKey;
+        const detail = help[key];
 
         print("");
+        print("RETRO DESKTOP - COMMAND PROMPT HELP", "cmd-highlight");
+        print("==============================================");
 
-        print("RETRO DESKTOP COMMAND PROMPT");
+        if (key) {
+            if (!detail) {
+                print("No detailed help found for: " + topic);
+                print("Type HELP to see the command list.");
+                print("");
+                return;
+            }
 
-        print("-------------------------------------------");
+            detail.forEach(line => print(line));
+            print("");
+            return;
+        }
 
-        print("Available commands:");
-
-        print(
-            "HELP, DIR, CD, CLS, VER, DATE, TIME, ECHO"
-        );
-
-        print(
-            "MKDIR, RMDIR, TYPE, DEL, REN, COPY, MOVE"
-        );
-
-        print(
-            "TREE, START, COLOR, TITLE, WHOAMI, HOSTNAME"
-        );
-
-        print(
-            "SYSTEMINFO, BLUESCREEN, RESTART, EXIT"
-        );
-
-        print("-------------------------------------------");
-
-        print("Full command reference:");
-
-        print("C:\\My Documents\\" + COMMAND_FILE);
-
+        print("HOW TO USE");
+        print("1. Type a command after the > prompt.");
+        print("2. Press ENTER to run it.");
+        print("3. Use HELP followed by a command for more details.");
         print("");
-
-        print(
-            'Open it in My Computer or enter: TYPE "' +
-            COMMAND_FILE +
-            '"'
-        );
-
+        print("MOST-USED COMMANDS");
+        print("DIR                      Show files and folders");
+        print('CD "folder name"         Enter a folder');
+        print("CD ..                    Go up one folder");
+        print("CD \\\\                    Go to C drive root");
+        print("PWD                      Show current folder path");
+        print("CLS                      Clear the screen");
+        print("HELP DIR                 Show detailed help for DIR");
+        print("");
+        print("CREATE AND MANAGE FILES");
+        print("MKDIR Projects           Create a folder named Projects");
+        print("ECHO Hello > note.txt    Create note.txt containing Hello");
+        print("TYPE note.txt            Read a text file");
+        print("REN note.txt memo.txt    Rename a file");
+        print('COPY memo.txt "C:\\Downloads"  Copy a file to Downloads');
+        print("DEL memo.txt             Move an item to Recycle Bin");
+        print("");
+        print("OPEN APPS");
+        print("START NOTEPAD");
+        print("START PAINT");
+        print("START MINESWEEPER");
+        print("START EXPLORER");
+        print("START MEDIA");
+        print("");
+        print("SPECIAL COMMANDS");
+        print("BLUESCREEN or BSOD      Show the simulated blue screen");
+        print("RESTART                 Show the CMD welcome message again");
+        print("EXIT                    Close Command Prompt");
+        print("");
+        print("TIPS");
+        print('- Put quotation marks around paths or names containing spaces.');
+        print('  Example: CD "My Documents"');
+        print("- Commands are not case-sensitive.");
+        print("- These commands affect only the virtual Retro Desktop.");
+        print("- The blue screen appears only when you enter BLUESCREEN or BSOD.");
+        print("");
+        print("Full guide: C:\\My Documents\\" + COMMAND_FILE);
+        print('Read it with: TYPE "' + COMMAND_FILE + '"');
+        print("==============================================");
         print("");
 
     }
@@ -2328,7 +2411,7 @@ END OF DOCUMENT
 
             case "/?":
 
-                commandHelp();
+                commandHelp(firstArg);
 
                 break;
 
@@ -2742,7 +2825,9 @@ END OF DOCUMENT
 
         print("");
 
-        print("Type HELP to see a list of available commands.");
+        print("Type HELP to see the command guide.");
+
+        print("Tip: Type HELP DIR or HELP BLUESCREEN for details.");
 
         print("");
 
