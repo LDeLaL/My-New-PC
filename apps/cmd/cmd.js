@@ -35,7 +35,7 @@ export function mountApp(container, api) {
        2. COMMAND REFERENCE FILE
        ================================================ */
 
-    let commandHelp = `RETRO DESKTOP
+    let commandHelpText = `RETRO DESKTOP
 COMMAND PROMPT HELP
 ==============================================
 
@@ -619,7 +619,7 @@ END OF DOCUMENT
 
                 type: "file",
 
-                content: commandHelp,
+                content: commandHelpText,
 
                 modified: Date.now()
 
@@ -634,7 +634,7 @@ END OF DOCUMENT
             !helpFile.dataUrl
         ) {
 
-            helpFile.content = commandHelp;
+            helpFile.content = commandHelpText;
 
             helpFile.modified = Date.now();
 
@@ -668,7 +668,7 @@ END OF DOCUMENT
                 throw new Error("The command reference file is empty.");
             }
 
-            commandHelp = referenceText.replace(/\r\n/g, "\n");
+            commandHelpText = referenceText.replace(/\r\n/g, "\n");
 
             const documents =
                 getNode("documents") ||
@@ -678,8 +678,8 @@ END OF DOCUMENT
                 node => node.name === COMMAND_FILE
             );
 
-            if (helpFile && helpFile.content !== commandHelp) {
-                helpFile.content = commandHelp;
+            if (helpFile && helpFile.content !== commandHelpText) {
+                helpFile.content = commandHelpText;
                 helpFile.modified = Date.now();
                 saveChanges();
             }
