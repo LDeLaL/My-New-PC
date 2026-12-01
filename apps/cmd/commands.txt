@@ -1,106 +1,124 @@
 RETRO DESKTOP
-COMMAND PROMPT HELP
+COMMAND PROMPT - QUICK GUIDE
 ==============================================
 
-SYSTEM COMMANDS
-----------------------------------------------
+HOW TO USE
+1. Type a command in the input line after the > prompt.
+2. Press ENTER to run it.
+3. Commands are not case-sensitive.
+4. Type HELP followed by a command for more details.
+
+IMPORTANT
+- This is a virtual command processor for Retro Desktop.
+- Commands affect the virtual file system, not Windows itself.
+- Put quotation marks around folder or file names containing spaces.
+- Example: CD "My Documents"
+- The simulated blue screen appears ONLY when you type BLUESCREEN or BSOD.
+
+==============================================
+BASIC COMMANDS
+==============================================
 
 HELP
-Displays available commands and descriptions.
+Shows the command guide in the terminal.
+Example: HELP
 
-VER
-Displays the system version.
-
-DATE
-Displays the current date.
-
-TIME
-Displays the current time.
-
-CLS
-Clears the terminal screen.
-
-ECHO [TEXT]
-Displays text on the screen.
-
-ECHO ON
-Enables command echo.
-
-ECHO OFF
-Disables command echo.
-
-WHOAMI
-Displays the current username.
-
-HOSTNAME
-Displays the computer name.
-
-SYSTEMINFO
-Displays information about this virtual system.
-
-TITLE [TEXT]
-Changes the CMD window title.
-
-COLOR [COLOR]
-Changes the terminal text color.
-
-Available colors:
-WHITE, GREEN, AMBER, CYAN, PURPLE
-
-==============================================
-
-FILE AND DIRECTORY COMMANDS
-----------------------------------------------
+HELP [COMMAND]
+Shows more detailed help for one command.
+Examples: HELP DIR
+          HELP BLUESCREEN
 
 DIR [PATH]
-Lists files and folders.
+Lists files and folders in the current folder or another path.
+Examples: DIR
+          DIR "C:\My Documents"
 
 CD [PATH]
-Changes the current directory.
+Changes the current folder. Without a path, shows the current folder.
+Examples: CD "My Documents"
+          CD ..
+          CD \
 
-CD ..
-Moves to the parent directory.
+PWD
+Shows the full path of the current folder.
+Example: PWD
 
-CD \
-Moves to the C drive root.
+CLS
+Clears the terminal display. Does not delete files.
+Example: CLS
 
-MKDIR [NAME]
-Creates a new folder.
+VER
+Shows the Retro Desktop version.
 
-MD [NAME]
-Alias for MKDIR.
+DATE
+Shows today's date.
 
-RMDIR [NAME]
-Removes an empty folder.
+TIME
+Shows the current time.
 
-RD [NAME]
-Alias for RMDIR.
+WHOAMI
+Shows the current virtual username.
 
-TREE [PATH]
-Displays a directory tree.
+HOSTNAME
+Shows the virtual computer name.
 
-TYPE [FILE]
-Displays the contents of a text file.
-
-DEL [FILE]
-Moves an item to the Recycle Bin.
-
-ERASE [FILE]
-Alias for DEL.
-
-REN [OLD] [NEW]
-Renames a file or folder.
-
-COPY [FILE] [DESTINATION]
-Copies a file to a folder.
-
-MOVE [FILE] [DESTINATION]
-Moves an item to another folder.
+SYSTEMINFO
+Shows basic information about the virtual computer.
 
 ==============================================
+CREATE AND MANAGE FOLDERS / FILES
+==============================================
 
-APPLICATION COMMANDS
-----------------------------------------------
+MKDIR [FOLDER]
+Creates a folder in the current folder. MD is an alias.
+Example: MKDIR Projects
+
+RMDIR [FOLDER]
+Removes an empty folder. RD is an alias.
+Example: RMDIR Projects
+
+TREE [PATH]
+Shows a folder tree.
+Examples: TREE
+          TREE "C:\My Documents"
+
+TYPE [FILE]
+Displays the text inside a file.
+Example: TYPE "CMD Commands.txt"
+
+ECHO [TEXT]
+Displays text in the terminal.
+Example: ECHO Hello world
+
+ECHO [TEXT] > [FILE]
+Creates a text file or replaces its text with the supplied text.
+Example: ECHO Hello > note.txt
+
+ECHO ON
+Turns command echo on.
+
+ECHO OFF
+Turns command echo off.
+
+REN [OLD] [NEW]
+Renames a file or folder. RENAME is an alias.
+Example: REN note.txt memo.txt
+
+COPY [FILE] [DESTINATION FOLDER]
+Copies a file to a folder.
+Example: COPY memo.txt "C:\Downloads"
+
+MOVE [ITEM] [DESTINATION FOLDER]
+Moves a file or folder to another folder.
+Example: MOVE memo.txt "C:\My Documents"
+
+DEL [ITEM]
+Moves a file or folder to the virtual Recycle Bin. ERASE is an alias.
+Example: DEL memo.txt
+
+==============================================
+OPEN RETRO DESKTOP APPS
+==============================================
 
 START NOTEPAD
 Opens Notepad.
@@ -121,28 +139,37 @@ START CMD
 Opens another Command Prompt window.
 
 ==============================================
+APPEARANCE AND SPECIAL COMMANDS
+==============================================
 
-SPECIAL COMMANDS
-----------------------------------------------
+COLOR [COLOR]
+Changes terminal text color.
+Available colors: WHITE, GREEN, AMBER, CYAN, PURPLE.
+Example: COLOR PURPLE
+
+TITLE [TEXT]
+Changes the Command Prompt window title.
+Example: TITLE My Terminal
 
 BLUESCREEN
-Displays a simulated Windows XP style
-blue screen inside this application.
+Shows the simulated blue-screen effect.
+This screen does not affect the real computer.
+Example: BLUESCREEN
 
 BSOD
 Alias for BLUESCREEN.
+Example: BSOD
 
 RESTART
-Clears the terminal and displays the startup
-message again.
+Clears the terminal and shows the CMD welcome message again.
+This does not restart the real computer.
 
 EXIT
 Closes Command Prompt.
 
 ==============================================
-
 PATH EXAMPLES
-----------------------------------------------
+==============================================
 
 C:\
 C:\My Documents
@@ -150,49 +177,34 @@ C:\My Pictures
 C:\My Music
 C:\Downloads
 
-Use quotation marks for paths containing spaces.
-
-Example:
+Use quotes when a path contains spaces:
 CD "My Documents"
 
 ==============================================
-
-EXAMPLES
-----------------------------------------------
-
-DIR
-
-CD "My Documents"
-
-MKDIR Projects
-
-CD Projects
-
-ECHO Hello World
-
-ECHO This is a test > Example.txt
-
-TYPE Example.txt
-
-REN Example.txt Hello.txt
-
-COPY Hello.txt "C:\Downloads"
-
-TREE
-
+BEGINNER EXAMPLE
 ==============================================
 
-IMPORTANT
-----------------------------------------------
+1. DIR
+   See the folders and files here.
 
-This is a virtual command processor.
+2. MKDIR Projects
+   Create a folder named Projects.
 
-Commands affect only the Retro Desktop
-virtual filesystem.
+3. CD Projects
+   Enter the new folder.
 
-BLUESCREEN only displays a simulated screen.
-It does not affect the real operating system.
+4. ECHO My first note > note.txt
+   Create a text file.
+
+5. DIR
+   Check that note.txt exists.
+
+6. TYPE note.txt
+   Read the file.
+
+7. CD ..
+   Return to the previous folder.
 
 ==============================================
-END OF DOCUMENT
+END OF GUIDE
 ==============================================
