@@ -1,0 +1,198 @@
+RETRO DESKTOP
+COMMAND PROMPT HELP
+==============================================
+
+SYSTEM COMMANDS
+----------------------------------------------
+
+HELP
+Displays available commands and descriptions.
+
+VER
+Displays the system version.
+
+DATE
+Displays the current date.
+
+TIME
+Displays the current time.
+
+CLS
+Clears the terminal screen.
+
+ECHO [TEXT]
+Displays text on the screen.
+
+ECHO ON
+Enables command echo.
+
+ECHO OFF
+Disables command echo.
+
+WHOAMI
+Displays the current username.
+
+HOSTNAME
+Displays the computer name.
+
+SYSTEMINFO
+Displays information about this virtual system.
+
+TITLE [TEXT]
+Changes the CMD window title.
+
+COLOR [COLOR]
+Changes the terminal text color.
+
+Available colors:
+WHITE, GREEN, AMBER, CYAN, PURPLE
+
+==============================================
+
+FILE AND DIRECTORY COMMANDS
+----------------------------------------------
+
+DIR [PATH]
+Lists files and folders.
+
+CD [PATH]
+Changes the current directory.
+
+CD ..
+Moves to the parent directory.
+
+CD \
+Moves to the C drive root.
+
+MKDIR [NAME]
+Creates a new folder.
+
+MD [NAME]
+Alias for MKDIR.
+
+RMDIR [NAME]
+Removes an empty folder.
+
+RD [NAME]
+Alias for RMDIR.
+
+TREE [PATH]
+Displays a directory tree.
+
+TYPE [FILE]
+Displays the contents of a text file.
+
+DEL [FILE]
+Moves an item to the Recycle Bin.
+
+ERASE [FILE]
+Alias for DEL.
+
+REN [OLD] [NEW]
+Renames a file or folder.
+
+COPY [FILE] [DESTINATION]
+Copies a file to a folder.
+
+MOVE [FILE] [DESTINATION]
+Moves an item to another folder.
+
+==============================================
+
+APPLICATION COMMANDS
+----------------------------------------------
+
+START NOTEPAD
+Opens Notepad.
+
+START PAINT
+Opens Paint.
+
+START MINESWEEPER
+Opens Minesweeper.
+
+START EXPLORER
+Opens My Computer.
+
+START MEDIA
+Opens Media Player.
+
+START CMD
+Opens another Command Prompt window.
+
+==============================================
+
+SPECIAL COMMANDS
+----------------------------------------------
+
+BLUESCREEN
+Displays a simulated Windows XP style
+blue screen inside this application.
+
+BSOD
+Alias for BLUESCREEN.
+
+RESTART
+Clears the terminal and displays the startup
+message again.
+
+EXIT
+Closes Command Prompt.
+
+==============================================
+
+PATH EXAMPLES
+----------------------------------------------
+
+C:\
+C:\My Documents
+C:\My Pictures
+C:\My Music
+C:\Downloads
+
+Use quotation marks for paths containing spaces.
+
+Example:
+CD "My Documents"
+
+==============================================
+
+EXAMPLES
+----------------------------------------------
+
+DIR
+
+CD "My Documents"
+
+MKDIR Projects
+
+CD Projects
+
+ECHO Hello World
+
+ECHO This is a test > Example.txt
+
+TYPE Example.txt
+
+REN Example.txt Hello.txt
+
+COPY Hello.txt "C:\Downloads"
+
+TREE
+
+==============================================
+
+IMPORTANT
+----------------------------------------------
+
+This is a virtual command processor.
+
+Commands affect only the Retro Desktop
+virtual filesystem.
+
+BLUESCREEN only displays a simulated screen.
+It does not affect the real operating system.
+
+==============================================
+END OF DOCUMENT
+==============================================
