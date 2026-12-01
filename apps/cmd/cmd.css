@@ -1,0 +1,560 @@
+
+/* =====================================================
+   RETRO DESKTOP - COMMAND PROMPT
+   Windows XP Classic CMD
+   ===================================================== */
+
+
+/* =====================================================
+   1. MAIN APPLICATION
+   ===================================================== */
+
+.cmd-app {
+    --cmd-text-color: #e5e5e5;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: #050505;
+
+    color: var(--cmd-text-color);
+
+    font-family:
+        "Lucida Console",
+        "Courier New",
+        monospace;
+
+    font-size: 12px;
+
+    user-select: text;
+}
+
+.cmd-app * {
+    box-sizing: border-box;
+}
+
+.cmd-app button,
+.cmd-app input {
+    font-family:
+        "Lucida Console",
+        "Courier New",
+        monospace;
+}
+
+
+/* =====================================================
+   2. TERMINAL HEADER
+   ===================================================== */
+
+.cmd-terminal-header {
+    height: 29px;
+    min-height: 29px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 10px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #303b49,
+            #151c27
+        );
+
+    border-bottom: 1px solid #52657c;
+
+    color: #c8d7e8;
+
+    user-select: none;
+}
+
+
+/* Header Left */
+
+.cmd-header-left {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.cmd-terminal-icon {
+    width: 17px;
+    height: 17px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #000000;
+
+    border: 1px solid #71839a;
+
+    color: #78dc91;
+
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.cmd-terminal-title {
+    font-size: 10px;
+
+    font-weight: bold;
+
+    letter-spacing: 0.7px;
+}
+
+
+/* Header Indicator */
+
+.cmd-terminal-indicator {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #45d777;
+
+    box-shadow:
+        0 0 6px rgba(69,215,119,0.75);
+}
+
+
+/* =====================================================
+   3. TERMINAL WINDOW
+   ===================================================== */
+
+.cmd-terminal {
+    flex: 1;
+
+    min-height: 0;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: #050505;
+
+    color: var(--cmd-text-color);
+
+    cursor: text;
+}
+
+
+/* =====================================================
+   4. OUTPUT AREA
+   ===================================================== */
+
+.cmd-output {
+    flex: 1;
+
+    min-height: 0;
+
+    overflow-x: auto;
+    overflow-y: auto;
+
+    padding: 9px 10px 5px;
+
+    background: #050505;
+
+    color: var(--cmd-text-color);
+
+    font-size: 12px;
+
+    line-height: 1.55;
+
+    white-space: pre;
+
+    overflow-wrap: normal;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #58616d #111111;
+}
+
+
+/* Scrollbar */
+
+.cmd-output::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+.cmd-output::-webkit-scrollbar-track {
+    background: #101010;
+}
+
+.cmd-output::-webkit-scrollbar-thumb {
+    background: #565e69;
+
+    border: 1px solid #111111;
+}
+
+.cmd-output::-webkit-scrollbar-thumb:hover {
+    background: #798493;
+}
+
+
+/* =====================================================
+   5. OUTPUT LINES
+   ===================================================== */
+
+.cmd-output-line {
+    min-height: 18px;
+
+    color: var(--cmd-text-color);
+
+    white-space: pre;
+}
+
+
+/* System Text */
+
+.cmd-output-line.cmd-system-text {
+    color: #b9c7d5;
+}
+
+
+/* Highlight */
+
+.cmd-output-line.cmd-highlight {
+    color: #7edb9c;
+
+    font-weight: bold;
+}
+
+
+/* Error */
+
+.cmd-output-line.error {
+    color: #ff7777;
+}
+
+
+/* =====================================================
+   6. COMMAND HISTORY LINES
+   ===================================================== */
+
+.cmd-command-line {
+    min-height: 19px;
+
+    display: flex;
+    align-items: baseline;
+
+    white-space: pre;
+
+    color: var(--cmd-text-color);
+}
+
+.cmd-command-prompt {
+    flex-shrink: 0;
+
+    color: #8dd6a0;
+}
+
+.cmd-command-text {
+    margin-left: 2px;
+
+    color: var(--cmd-text-color);
+}
+
+
+/* =====================================================
+   7. INPUT ROW
+   ===================================================== */
+
+.cmd-input-row {
+    min-height: 27px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 3px;
+
+    padding: 2px 10px 7px;
+
+    background: #050505;
+
+    color: var(--cmd-text-color);
+}
+
+
+/* Input Prompt */
+
+.cmd-prompt-label {
+    flex-shrink: 0;
+
+    color: #8dd6a0;
+
+    white-space: pre;
+}
+
+
+/* Command Input */
+
+.cmd-input {
+    flex: 1;
+
+    min-width: 0;
+    height: 21px;
+
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+    outline: none;
+
+    color: var(--cmd-text-color);
+
+    font-size: 12px;
+
+    caret-color: #ffffff;
+
+    user-select: text;
+}
+
+.cmd-input::selection {
+    background: #315e8d;
+
+    color: #ffffff;
+}
+
+
+/* =====================================================
+   8. STATUS BAR
+   ===================================================== */
+
+.cmd-statusbar {
+    height: 22px;
+    min-height: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 8px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #303b49,
+            #171e28
+        );
+
+    border-top: 1px solid #52657c;
+
+    color: #9cabbc;
+
+    font-family: Tahoma, Arial, sans-serif;
+
+    font-size: 10px;
+
+    user-select: none;
+}
+
+.cmd-status-left {
+    color: #82d99a;
+
+    font-weight: bold;
+
+    letter-spacing: 0.5px;
+}
+
+.cmd-status-right {
+    color: #7f91a6;
+}
+
+
+/* =====================================================
+   9. BLUE SCREEN
+   ===================================================== */
+
+.cmd-bluescreen {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: auto;
+
+    padding: 7%;
+
+    background: #0000aa;
+
+    color: #ffffff;
+
+    z-index: 100;
+
+    font-family:
+        "Lucida Console",
+        "Courier New",
+        monospace;
+
+    cursor: default;
+
+    user-select: none;
+}
+
+
+/* Blue Screen Content */
+
+.cmd-bluescreen-content {
+    width: 100%;
+    max-width: 760px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 23px;
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+
+/* BSOD Title */
+
+.cmd-bsod-title {
+    width: fit-content;
+
+    padding: 1px 5px;
+
+    background: #aaaaaa;
+
+    color: #0000aa;
+
+    font-weight: bold;
+}
+
+
+/* BSOD Text */
+
+.cmd-bsod-text {
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+
+    color: #ffffff;
+
+    line-height: 2;
+}
+
+
+/* BSOD Footer */
+
+.cmd-bsod-footer {
+    margin-top: 15px;
+
+    color: #d6dcff;
+
+    text-align: center;
+
+    animation: bsod-blink 1.5s infinite;
+}
+
+@keyframes bsod-blink {
+
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.45;
+    }
+
+}
+
+
+/* BSOD Button */
+
+.cmd-bsod-button {
+    align-self: center;
+
+    min-width: 100px;
+    height: 28px;
+
+    margin-top: 5px;
+
+    padding: 0 20px;
+
+    background: #000077;
+
+    border: 1px solid #ffffff;
+
+    color: #ffffff;
+
+    font-size: 11px;
+}
+
+.cmd-bsod-button:hover {
+    background: #2222cc;
+}
+
+.cmd-bsod-button:active {
+    background: #000044;
+}
+
+
+/* =====================================================
+   10. TEXT SELECTION
+   ===================================================== */
+
+.cmd-app ::selection {
+    background: #315e8d;
+
+    color: #ffffff;
+}
+
+
+/* =====================================================
+   11. RESPONSIVE LAYOUT
+   ===================================================== */
+
+@media (max-width: 500px) {
+
+    .cmd-terminal-title {
+        font-size: 9px;
+    }
+
+    .cmd-output {
+        padding: 8px 6px;
+
+        font-size: 11px;
+    }
+
+    .cmd-input-row {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    .cmd-input,
+    .cmd-prompt-label {
+        font-size: 10px;
+    }
+
+    .cmd-bluescreen-content {
+        font-size: 10px;
+
+        gap: 15px;
+    }
+
+}
