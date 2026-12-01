@@ -1,0 +1,1250 @@
+
+/* =====================================================
+   RETRO DESKTOP - MY COMPUTER
+   Windows XP Luna File Explorer
+   ===================================================== */
+
+
+/* =====================================================
+   1. MAIN APPLICATION
+   ===================================================== */
+
+.my-computer-app {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+
+    background: #ece9d8;
+
+    color: #000000;
+
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 11px;
+
+    user-select: none;
+}
+
+.my-computer-app button,
+.my-computer-app input {
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 11px;
+}
+
+.my-computer-app button {
+    cursor: default;
+}
+
+.my-computer-app .is-hidden {
+    display: none !important;
+}
+
+
+/* =====================================================
+   2. MENU BAR
+   ===================================================== */
+
+.explorer-menubar {
+    height: 25px;
+    min-height: 25px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 1px 3px;
+
+    background: #ece9d8;
+
+    border-bottom: 1px solid #c3c0b5;
+
+    z-index: 30;
+}
+
+.explorer-menu {
+    position: relative;
+    height: 100%;
+}
+
+.explorer-menu-button {
+    height: 22px;
+
+    padding: 0 9px;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+
+    color: #000000;
+}
+
+.explorer-menu-button:hover {
+    background: #dce8f8;
+
+    border-color: #9db9df;
+}
+
+
+/* =====================================================
+   3. DROPDOWN MENUS
+   ===================================================== */
+
+.explorer-menu-popup {
+    position: absolute;
+
+    top: 23px;
+    left: 0;
+
+    min-width: 190px;
+
+    padding: 2px;
+
+    background: #f4f3ee;
+
+    border: 1px solid #aca899;
+
+    box-shadow:
+        2px 2px 5px rgba(0,0,0,0.25);
+
+    z-index: 200;
+}
+
+.explorer-menu-item {
+    width: 100%;
+    height: 25px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 8px 0 25px;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+
+    color: #000000;
+
+    text-align: left;
+}
+
+.explorer-menu-item:hover {
+    background: #316ac5;
+
+    border-color: #316ac5;
+
+    color: #ffffff;
+}
+
+.explorer-menu-separator {
+    height: 1px;
+
+    margin: 4px 5px;
+
+    background: #c9c6b9;
+
+    border-bottom: 1px solid #ffffff;
+}
+
+
+/* =====================================================
+   4. TOOLBAR
+   ===================================================== */
+
+.explorer-toolbar {
+    height: 43px;
+    min-height: 43px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 4px;
+
+    padding: 4px 7px;
+
+    background: #ece9d8;
+
+    border-bottom: 1px solid #c4c0b5;
+}
+
+.explorer-tool-button {
+    height: 32px;
+
+    min-width: 33px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+
+    padding: 0 7px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #ffffff,
+            #e9e7df
+        );
+
+    border: 1px solid #aaa79b;
+
+    border-radius: 2px;
+
+    color: #222222;
+
+    white-space: nowrap;
+}
+
+.explorer-tool-button:hover:not(:disabled) {
+    background:
+        linear-gradient(
+            to bottom,
+            #ffffff,
+            #dce9f8
+        );
+
+    border-color: #7897bd;
+}
+
+.explorer-tool-button:active:not(:disabled) {
+    background: #d0dded;
+}
+
+.explorer-tool-button:disabled,
+.explorer-tool-button.disabled {
+    opacity: 0.4;
+}
+
+.explorer-toolbar-separator {
+    width: 1px;
+    height: 27px;
+
+    margin: 0 3px;
+
+    background: #b5b2a7;
+
+    border-right: 1px solid #ffffff;
+}
+
+
+/* =====================================================
+   5. ADDRESS BAR
+   ===================================================== */
+
+.explorer-addressbar {
+    height: 30px;
+    min-height: 30px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 3px 8px;
+
+    background: #ece9d8;
+
+    border-bottom: 1px solid #c6c3b8;
+}
+
+.explorer-address-label {
+    white-space: nowrap;
+
+    color: #444444;
+}
+
+.explorer-address-icon {
+    font-size: 15px;
+}
+
+.explorer-address-input {
+    flex: 1;
+
+    min-width: 0;
+    height: 22px;
+
+    padding: 2px 5px;
+
+    background: #ffffff;
+
+    border: 1px solid #7f9db9;
+
+    outline: none;
+
+    color: #222222;
+
+    font-size: 11px;
+
+    user-select: text;
+}
+
+.explorer-address-input:focus {
+    border-color: #316ac5;
+}
+
+.explorer-go-button {
+    height: 22px;
+
+    padding: 0 10px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #ffffff,
+            #e5e3da
+        );
+
+    border: 1px solid #a19e93;
+
+    border-radius: 2px;
+}
+
+.explorer-go-button:hover {
+    border-color: #6689bd;
+
+    background: #e6effb;
+}
+
+
+/* =====================================================
+   6. MAIN CONTENT LAYOUT
+   ===================================================== */
+
+.explorer-main {
+    flex: 1;
+
+    min-height: 0;
+    min-width: 0;
+
+    display: flex;
+
+    overflow: hidden;
+
+    background: #ffffff;
+}
+
+
+/* =====================================================
+   7. LEFT SIDEBAR
+   ===================================================== */
+
+.explorer-sidebar {
+    width: 188px;
+    min-width: 188px;
+    max-width: 188px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    padding: 9px;
+
+    overflow-y: auto;
+
+    background:
+        linear-gradient(
+            to right,
+            #dceaf8,
+            #eaf2fc
+        );
+
+    border-right: 1px solid #a4bcd6;
+
+    transition:
+        width 0.15s,
+        min-width 0.15s,
+        padding 0.15s;
+}
+
+.explorer-sidebar.sidebar-hidden {
+    display: none;
+}
+
+
+/* =====================================================
+   8. SIDEBAR SECTIONS
+   ===================================================== */
+
+.explorer-sidebar-section {
+    overflow: hidden;
+
+    background: #f0f5fb;
+
+    border: 1px solid #a7bdd6;
+
+    border-radius: 4px 4px 2px 2px;
+
+    box-shadow:
+        0 1px 2px rgba(0,0,0,0.08);
+}
+
+
+/* Section Heading */
+
+.explorer-sidebar-heading {
+    min-height: 27px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 4px 9px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #ffffff 0%,
+            #d9e8f8 20%,
+            #bdd3ed 100%
+        );
+
+    border-bottom: 1px solid #a7bdd6;
+
+    color: #21518a;
+
+    font-weight: bold;
+
+    font-size: 11px;
+}
+
+
+/* Sidebar Links */
+
+.explorer-sidebar-links {
+    display: flex;
+    flex-direction: column;
+
+    gap: 1px;
+
+    padding: 7px;
+}
+
+.explorer-sidebar-link {
+    width: 100%;
+    min-height: 26px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 4px;
+
+    border: 1px solid transparent;
+
+    background: transparent;
+
+    color: #21518a;
+
+    text-align: left;
+
+    font-size: 11px;
+}
+
+.explorer-sidebar-link:hover {
+    text-decoration: underline;
+
+    background: #e1edfa;
+
+    border-color: #c0d5ed;
+}
+
+.explorer-sidebar-icon {
+    width: 19px;
+
+    flex-shrink: 0;
+
+    text-align: center;
+
+    font-size: 15px;
+}
+
+
+/* Sidebar Details */
+
+.explorer-sidebar-detail {
+    display: flex;
+    flex-direction: column;
+
+    gap: 2px;
+
+    padding: 3px 1px;
+
+    overflow-wrap: anywhere;
+
+    color: #333333;
+
+    font-size: 10px;
+}
+
+.explorer-sidebar-detail strong {
+    color: #24538b;
+}
+
+.explorer-sidebar-detail span {
+    line-height: 1.4;
+}
+
+
+/* =====================================================
+   9. RIGHT CONTENT AREA
+   ===================================================== */
+
+.explorer-content {
+    flex: 1;
+
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: #ffffff;
+}
+
+
+/* =====================================================
+   10. CONTENT HEADER
+   ===================================================== */
+
+.explorer-content-header {
+    height: 43px;
+    min-height: 43px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 5px 12px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #ffffff,
+            #f4f4f4
+        );
+
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.explorer-header-icon {
+    font-size: 26px;
+
+    filter: drop-shadow(
+        1px 1px 1px rgba(0,0,0,0.2)
+    );
+}
+
+.explorer-header-title {
+    font-size: 15px;
+    font-weight: bold;
+
+    color: #24528a;
+}
+
+
+/* =====================================================
+   11. SEARCH PANEL
+   ===================================================== */
+
+.explorer-search-panel {
+    padding: 9px 12px;
+
+    background: #eef4fc;
+
+    border-bottom: 1px solid #c4d5e9;
+}
+
+.explorer-search-panel strong {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #24538c;
+}
+
+.explorer-search-row {
+    display: flex;
+
+    gap: 5px;
+}
+
+.explorer-search-input {
+    flex: 1;
+
+    min-width: 0;
+    height: 23px;
+
+    padding: 3px 5px;
+
+    background: #ffffff;
+
+    border: 1px solid #7f9db9;
+
+    outline: none;
+
+    user-select: text;
+}
+
+.explorer-search-input:focus {
+    border-color: #316ac5;
+}
+
+.explorer-search-clear {
+    width: 24px;
+    height: 23px;
+
+    background: #ece9d8;
+
+    border: 1px solid #aaa79b;
+}
+
+
+/* =====================================================
+   12. FILE LIST CONTAINER
+   ===================================================== */
+
+.explorer-file-list {
+    flex: 1;
+
+    min-height: 0;
+    min-width: 0;
+
+    overflow: auto;
+
+    background: #ffffff;
+}
+
+.explorer-file-list::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+}
+
+.explorer-file-list::-webkit-scrollbar-track {
+    background: #ece9d8;
+}
+
+.explorer-file-list::-webkit-scrollbar-thumb {
+    background:
+        linear-gradient(
+            to right,
+            #f5f5f5,
+            #cccccc
+        );
+
+    border: 1px solid #888888;
+}
+
+.explorer-file-list::-webkit-scrollbar-corner {
+    background: #ece9d8;
+}
+
+
+/* =====================================================
+   13. DETAILS VIEW TABLE
+   ===================================================== */
+
+.explorer-details-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    table-layout: fixed;
+
+    font-size: 11px;
+}
+
+.explorer-details-table thead {
+    position: sticky;
+
+    top: 0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #ffffff,
+            #e9e9e9
+        );
+
+    z-index: 2;
+}
+
+.explorer-details-table th {
+    height: 25px;
+
+    padding: 0;
+
+    border-right: 1px solid #cccccc;
+    border-bottom: 1px solid #aaaaaa;
+
+    text-align: left;
+
+    font-weight: normal;
+}
+
+.explorer-details-table th:first-child {
+    width: 42%;
+}
+
+.explorer-details-table th:nth-child(2) {
+    width: 21%;
+}
+
+.explorer-details-table th:nth-child(3) {
+    width: 15%;
+}
+
+.explorer-details-table th:nth-child(4) {
+    width: 22%;
+}
+
+.explorer-sort-button {
+    width: 100%;
+    height: 100%;
+
+    padding: 0 7px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #333333;
+
+    text-align: left;
+}
+
+.explorer-sort-button:hover {
+    background: #dce8f8;
+}
+
+
+/* Rows */
+
+.explorer-details-row {
+    height: 28px;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+.explorer-details-row:hover {
+    background: #f1f6fc;
+}
+
+.explorer-details-row.selected-row {
+    background: #d4e5f8;
+}
+
+.explorer-details-row td {
+    padding: 0 5px;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =====================================================
+   14. FILE ITEMS
+   ===================================================== */
+
+.explorer-file-item {
+    width: 100%;
+    min-height: 27px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 2px 5px;
+
+    border: 1px solid transparent;
+
+    background: transparent;
+
+    color: #000000;
+
+    text-align: left;
+
+    overflow: hidden;
+}
+
+.explorer-file-item:hover {
+    background: #edf4fc;
+}
+
+.explorer-file-item.selected {
+    background: #cfe2f8;
+
+    border: 1px solid #8bb4e3;
+}
+
+.explorer-file-icon {
+    width: 22px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 17px;
+}
+
+.explorer-file-name {
+    min-width: 0;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   15. ICON VIEW
+   ===================================================== */
+
+.explorer-icon-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill, minmax(92px, 1fr));
+
+    align-content: start;
+
+    gap: 9px;
+
+    padding: 12px;
+}
+
+.explorer-file-item.icon-view-item {
+    width: 92px;
+    min-height: 88px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    gap: 5px;
+
+    padding: 7px 4px;
+
+    text-align: center;
+}
+
+.icon-view-item .explorer-file-icon {
+    width: 100%;
+    height: 43px;
+
+    font-size: 36px;
+}
+
+.icon-view-item .explorer-file-name {
+    width: 100%;
+
+    white-space: normal;
+
+    overflow-wrap: anywhere;
+
+    line-height: 1.3;
+
+    text-align: center;
+}
+
+
+/* =====================================================
+   16. EMPTY FOLDER MESSAGE
+   ===================================================== */
+
+.explorer-empty {
+    padding: 30px 15px;
+
+    color: #777777;
+
+    text-align: center;
+
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   17. STATUS BAR
+   ===================================================== */
+
+.explorer-statusbar {
+    height: 23px;
+    min-height: 23px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 7px;
+
+    background: #ece9d8;
+
+    border-top: 1px solid #ffffff;
+
+    color: #444444;
+
+    font-size: 11px;
+}
+
+.explorer-status-right {
+    max-width: 60%;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
+
+    padding-left: 10px;
+
+    border-left: 1px solid #c4c0b5;
+}
+
+
+/* =====================================================
+   18. CONTEXT MENU
+   ===================================================== */
+
+.explorer-context-menu {
+    position: absolute;
+
+    min-width: 180px;
+
+    padding: 3px;
+
+    background: #f4f3ee;
+
+    border: 1px solid #888888;
+
+    box-shadow:
+        2px 2px 6px rgba(0,0,0,0.3);
+
+    z-index: 500;
+}
+
+.explorer-context-item {
+    width: 100%;
+    height: 26px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 9px;
+
+    border: 1px solid transparent;
+
+    background: transparent;
+
+    color: #000000;
+
+    text-align: left;
+}
+
+.explorer-context-item:hover {
+    background: #316ac5;
+
+    border-color: #316ac5;
+
+    color: #ffffff;
+}
+
+.explorer-context-separator {
+    height: 1px;
+
+    margin: 4px 5px;
+
+    background: #c8c5b9;
+
+    border-bottom: 1px solid #ffffff;
+}
+
+
+/* =====================================================
+   19. FILE PREVIEW OVERLAY
+   ===================================================== */
+
+.explorer-preview-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+
+    background: rgba(0,0,0,0.42);
+
+    z-index: 1000;
+}
+
+.explorer-preview-window {
+    width: min(600px, 100%);
+    height: min(450px, 90%);
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: #ece9d8;
+
+    border: 1px solid #003c74;
+
+    border-radius: 6px 6px 2px 2px;
+
+    box-shadow:
+        3px 4px 12px rgba(0,0,0,0.4);
+}
+
+
+/* Preview Header */
+
+.explorer-preview-header {
+    height: 30px;
+    min-height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6px 0 10px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #4b91f5,
+            #0054d8
+        );
+
+    color: #ffffff;
+
+    font-weight: bold;
+}
+
+.explorer-preview-close {
+    width: 22px;
+    height: 21px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #ef957d,
+            #d52a16
+        );
+
+    border: 1px solid #ffffff;
+
+    border-radius: 3px;
+
+    color: white;
+
+    font-weight: bold;
+    font-size: 15px;
+}
+
+
+/* Preview Body */
+
+.explorer-preview-body {
+    flex: 1;
+
+    min-height: 0;
+
+    display: flex;
+
+    overflow: auto;
+
+    background: #ffffff;
+}
+
+.explorer-preview-text {
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+
+    padding: 8px;
+
+    resize: none;
+
+    border: none;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #000000;
+
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-size: 13px;
+
+    line-height: 1.45;
+
+    user-select: text;
+}
+
+.explorer-preview-image {
+    display: block;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+
+    margin: auto;
+}
+
+.explorer-preview-message {
+    margin: auto;
+
+    padding: 20px;
+
+    color: #555555;
+
+    line-height: 1.7;
+
+    text-align: center;
+
+    white-space: pre-line;
+}
+
+
+/* Preview Footer */
+
+.explorer-preview-footer {
+    min-height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 7px;
+
+    padding: 5px 9px;
+
+    background: #ece9d8;
+
+    border-top: 1px solid #c4c0b5;
+}
+
+.explorer-preview-button {
+    min-width: 72px;
+    height: 26px;
+
+    padding: 0 10px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #ffffff,
+            #e4e2d8
+        );
+
+    border: 1px solid #99968b;
+
+    border-radius: 2px;
+
+    color: #222222;
+}
+
+.explorer-preview-button:hover {
+    background: #e6effb;
+
+    border-color: #6487bd;
+}
+
+
+/* =====================================================
+   20. FILE INPUT
+   ===================================================== */
+
+.explorer-import-input {
+    display: none;
+}
+
+
+/* =====================================================
+   21. RESPONSIVE DESIGN
+   ===================================================== */
+
+@media (max-width: 650px) {
+
+    .explorer-sidebar {
+        width: 145px;
+        min-width: 145px;
+        max-width: 145px;
+
+        padding: 5px;
+    }
+
+    .explorer-toolbar {
+        gap: 2px;
+        padding: 3px;
+    }
+
+    .explorer-tool-button {
+        padding: 0 5px;
+        font-size: 10px;
+    }
+
+    .explorer-details-table th:first-child {
+        width: 55%;
+    }
+
+    .explorer-details-table th:nth-child(2) {
+        display: none;
+    }
+
+    .explorer-details-table th:nth-child(3),
+    .explorer-details-table th:nth-child(4) {
+        display: none;
+    }
+
+    .explorer-details-row td:nth-child(2),
+    .explorer-details-row td:nth-child(3),
+    .explorer-details-row td:nth-child(4) {
+        display: none;
+    }
+
+}
+
+
+@media (max-width: 430px) {
+
+    .explorer-sidebar {
+        display: none;
+    }
+
+    .explorer-tool-button {
+        min-width: 28px;
+
+        padding: 0 4px;
+    }
+
+    .explorer-toolbar-separator {
+        margin: 0 1px;
+    }
+
+    .explorer-address-label {
+        display: none;
+    }
+
+}
