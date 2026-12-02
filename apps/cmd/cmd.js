@@ -2731,6 +2731,11 @@ END OF GUIDE
 
             event.preventDefault();
 
+            // Prevent this same Enter event from bubbling to the app-level
+            // key handler. Otherwise BLUESCREEN opens and is immediately
+            // dismissed by the global "press any key to return" handler.
+            event.stopPropagation();
+
             submitCommand();
 
         }
